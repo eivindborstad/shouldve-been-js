@@ -13,5 +13,10 @@ export function isSafari(): boolean {
 }
 
 export function isInstalled(): boolean {
-    return window.matchMedia('(display-mode: standalone)').matches;
+    
+    try {
+        return window.matchMedia('(display-mode: standalone)').matches;
+    } catch (e: unknown) {
+        return false;
+    }
 }
